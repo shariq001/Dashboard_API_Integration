@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Front-End Assessment - Inbox Workspace
 
-## Getting Started
+A high-fidelity, interactive messaging dashboard built with Next.js, featuring a dynamic selection homepage and a robust Inbox management system.
 
-First, run the development server:
+## 🚀 Setup Instructions
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Prerequisites
+- **Node.js**: version 18.0.0 or higher
+- **npm**: version 9.0.0 or higher
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Installation
+1.  **Clone the repository:**
+    ```bash
+    git clone <repository-url>
+    cd assessment
+    ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
 
-## Learn More
+4.  **Open the application:**
+    Navigate to [http://localhost:3000](http://localhost:3000) in your web browser.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔌 APIs Integrated
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project utilizes live dummy data to simulate a real-world production environment:
 
-## Deploy on Vercel
+-   **[DummyJSON Users API](https://dummyjson.com/users):** 
+    - Used to populate the sidebar "Recent Users" list.
+    - Used to generate the master conversation list in the Inbox.
+    - Provides rich metadata including company details, contact info, and profile images for the "User Details" panel.
+-   **[JSONPlaceholder](https://jsonplaceholder.typicode.com):** (Initial integration for comments/messages simulation).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🧠 Assumptions Made
+
+During the development process, the following architectural and design decisions were made to align with the provided visual references:
+
+1.  **Unified Inbox Focus:** While the initial design suggested multiple views (AI, Campaign, etc.), the requirements were refined to focus on a single, highly-detailed **Inbox Workspace** with advanced state management.
+2.  **Homepage Aesthetic:** The "Blue Glowing" gradient and animated extraction sequence are strictly restricted to the homepage to create a high-impact entry experience.
+3.  **Dashboard Theme:** The dashboard itself strictly follows a high-contrast **Pure Black & White** theme (with user-selectable Light/Dark modes) to ensure professional clarity and focus.
+4.  **Font Implementation:** The "SF Compact" font requirement is handled via a system font stack that prioritizes Apple's native San Francisco fonts, falling back to standard clean sans-serifs on non-Apple devices.
+5.  **State Management:** To support real-time updates (like Favoriting, Archiving, and Deletion) across separate components (Sidebar vs. Inbox View), state was lifted to the common `DashboardLayout` parent.
+6.  **"New Campaign" Logic:** In the context of the unified Inbox, the "New Campaign" action is interpreted as "Add New Contact/Conversation" to maintain dashboard interactivity.
+7.  **Auto-Close Behavior:** Standard UX patterns were assumed for header dropdowns, which close automatically when clicking outside the active area.
+
+---
+
+## ✨ Key Features
+- **Honeycomb Selection:** Tree-aligned icons with shared-element animations.
+- **Dynamic Folders:** Functional "Favorites" and "Archived" logic with live badges.
+- **Advanced Chat:** 3-pane layout with minimizable panels, emoji picker, and file attachment support.
+- **Real-time Search:** Keyword-based filtering for finding conversations instantly.
