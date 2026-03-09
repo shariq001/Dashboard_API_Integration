@@ -326,7 +326,7 @@ const InboxView = ({
                   )}
                 </AnimatePresence>
 
-              <div className="flex items-center gap-1 sm:gap-2 md:gap-3 bg-background border border-border rounded-xl md:rounded-2xl p-1 md:p-1.5 focus-within:border-foreground/20 transition-all shadow-inner relative overflow-hidden">
+              <div className="flex items-center gap-1 sm:gap-2 md:gap-3 bg-background border border-border rounded-xl md:rounded-2xl p-1 md:p-1.5 focus-within:border-foreground/20 transition-all shadow-inner relative">
                 <input type="file" ref={fileInputRef} onChange={handleFileChange} className="hidden" multiple />
                 <button onClick={handleFileClick} className="p-1 sm:p-1.5 text-foreground/30 hover:text-foreground cursor-pointer transition-colors shrink-0">
                   <Paperclip className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
