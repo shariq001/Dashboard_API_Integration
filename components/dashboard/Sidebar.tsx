@@ -62,7 +62,7 @@ const Sidebar = ({
       initial={{ x: -100, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       className={`
-        relative h-full border-r border-border bg-sidebar-bg
+        relative h-full border-r border-border bg-background
         transition-all duration-300 flex flex-col z-50
         ${collapsed ? "w-20" : "w-72"}
       `}
@@ -70,11 +70,11 @@ const Sidebar = ({
       <div className="p-6 flex items-center justify-between">
         {!collapsed ? (
           <div className="flex items-center gap-2">
-            <Mail className="w-5 h-5" />
-            <h2 className="font-black text-xs uppercase tracking-[0.2em]">Inbox</h2>
+            <Mail className="w-5 h-5 text-foreground" />
+            <h2 className="font-black text-xs uppercase tracking-[0.2em] text-foreground">Inbox</h2>
           </div>
         ) : (
-          <Mail className="w-5 h-5 mx-auto" />
+          <Mail className="w-5 h-5 mx-auto text-foreground" />
         )}
       </div>
 
@@ -92,7 +92,7 @@ const Sidebar = ({
         <div className="space-y-1">
           <button 
             onClick={() => handleFolderSelect("inbox")}
-            className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all group cursor-pointer ${activeFolder === 'inbox' ? 'bg-foreground/5 text-foreground' : 'text-foreground/40 hover:text-foreground'}`}
+            className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all group cursor-pointer ${activeFolder === 'inbox' ? 'bg-foreground/10 text-foreground' : 'text-foreground/40 hover:text-foreground'}`}
           >
             <User className="w-4 h-4" />
             {!collapsed && <span className="font-bold text-[10px] uppercase tracking-widest">My Inbox</span>}
@@ -100,7 +100,7 @@ const Sidebar = ({
 
           <button 
             onClick={() => handleFolderSelect("favorites")}
-            className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all group cursor-pointer ${activeFolder === 'favorites' ? 'bg-foreground/5 text-foreground' : 'text-foreground/40 hover:text-foreground'}`}
+            className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all group cursor-pointer ${activeFolder === 'favorites' ? 'bg-foreground/10 text-foreground' : 'text-foreground/40 hover:text-foreground'}`}
           >
             <Star className={`w-4 h-4 ${favoritesCount > 0 ? 'fill-yellow-400 text-yellow-400' : ''}`} />
             {!collapsed && (
@@ -113,7 +113,7 @@ const Sidebar = ({
 
           <button 
             onClick={() => handleFolderSelect("archived")}
-            className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all group cursor-pointer ${activeFolder === 'archived' ? 'bg-foreground/5 text-foreground' : 'text-foreground/40 hover:text-foreground'}`}
+            className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all group cursor-pointer ${activeFolder === 'archived' ? 'bg-foreground/10 text-foreground' : 'text-foreground/40 hover:text-foreground'}`}
           >
             <Archive className="w-4 h-4" />
             {!collapsed && (
@@ -126,7 +126,7 @@ const Sidebar = ({
 
           <button 
             onClick={() => handleFolderSelect("all")}
-            className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all group cursor-pointer ${activeFolder === 'all' ? 'bg-foreground/5 text-foreground' : 'text-foreground/40 hover:text-foreground'}`}
+            className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all group cursor-pointer ${activeFolder === 'all' ? 'bg-foreground/10 text-foreground' : 'text-foreground/40 hover:text-foreground'}`}
           >
             <UsersRound className="w-4 h-4" />
             {!collapsed && <span className="font-bold text-[10px] uppercase tracking-widest">All</span>}
@@ -147,7 +147,7 @@ const Sidebar = ({
                 onClick={() => onUserClick?.(user)}
                 className={`flex items-center gap-3 p-2 rounded-lg hover:bg-foreground/5 cursor-pointer transition-all group ${collapsed ? 'justify-center' : ''}`}
               >
-                <div className="w-8 h-8 rounded-full border border-border overflow-hidden bg-background shrink-0">
+                <div className="w-8 h-8 rounded-full border border-border overflow-hidden bg-foreground/5 shrink-0">
                   <img src={user.image} alt={user.firstName} className="w-full h-full object-cover grayscale group-hover:grayscale-0" />
                 </div>
                 {!collapsed && (

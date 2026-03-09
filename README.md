@@ -1,6 +1,6 @@
-# Front-End Assessment - Inbox Workspace
+# Front-End Assessment - Intelligent Core Dashboard
 
-A high-fidelity, interactive messaging dashboard built with Next.js, featuring a dynamic selection homepage and a robust Inbox management system.
+A high-fidelity, interactive messaging dashboard built with Next.js, featuring a dynamic "Intelligent Core" entry experience and a robust, mobile-optimized Inbox management system.
 
 ## 🚀 Setup Instructions
 
@@ -30,34 +30,45 @@ A high-fidelity, interactive messaging dashboard built with Next.js, featuring a
 
 ---
 
-## 🔌 APIs Integrated
+## 🔌 APIs Used
 
 This project utilizes live dummy data to simulate a real-world production environment:
 
 -   **[DummyJSON Users API](https://dummyjson.com/users):** 
-    - Used to populate the sidebar "Recent Users" list.
-    - Used to generate the master conversation list in the Inbox.
-    - Provides rich metadata including company details, contact info, and profile images for the "User Details" panel.
--   **[JSONPlaceholder](https://jsonplaceholder.typicode.com):** (Initial integration for comments/messages simulation).
+    - Used to populate the sidebar "Users" list.
+    - Used to generate the master conversation threads in the Inbox.
+    - Provides rich metadata including company titles, contact info, and profile images for the "User Details" panel.
+
+---
+
+## ✨ Functionalities
+
+### 1. Intelligent Core Homepage
+- **Responsive Honeycomb Grid:** An interactive selection grid that dynamically rearranges from a wide tree-like structure on desktop to a compact **2-column vertical layout** on mobile.
+- **Workspace Synchronization:** High-impact entrance animation with "Synchronizing Workspace" progress indicators.
+- **Glowing Background:** A performance-optimized radial gradient background with rotating rings that scales proportionally from 320px to 1600px.
+
+### 2. Inbox Workspace
+- **Advanced State Management:** Integrated "Favorite," "Archive," and "Delete" actions that update the UI in real-time across all components.
+- **Robust Search:** keyword-based filtering for finding conversations and users instantly.
+- **Unified Messaging UI:**
+    - **Chat Input:** Perfectly aligned container with support for text, simulated file attachments, and a full emoji picker.
+    - **Message History:** Auto-scrolling chat history with distinct styling for sent and received messages.
+- **Adaptive Navigation:**
+    - **Desktop:** Multi-pane view (Folders, List, Chat, Details) for maximum efficiency.
+    - **Mobile (320px - 1024px):** Single-panel sequential flow (List → Chat → Details) with intuitive "Back" buttons to prevent overlap and overflow.
+
+### 3. Global Features
+- **Theme Switching:** Fully theme-aware UI supporting both **Dark** and **Light** modes, with the sidebar and headers adapting their contrast accordingly.
+- **Skeleton Loaders:** Custom-built responsive loading states to ensure a smooth perceived performance.
+- **Accessibility:** High-contrast text colors and clear interactive states for all buttons and inputs.
 
 ---
 
 ## 🧠 Assumptions Made
 
-During the development process, the following architectural and design decisions were made to align with the provided visual references:
-
-1.  **Unified Inbox Focus:** While the initial design suggested multiple views (AI, Campaign, etc.), the requirements were refined to focus on a single, highly-detailed **Inbox Workspace** with advanced state management.
-2.  **Homepage Aesthetic:** The "Blue Glowing" gradient and animated extraction sequence are strictly restricted to the homepage to create a high-impact entry experience.
-3.  **Dashboard Theme:** The dashboard itself strictly follows a high-contrast **Pure Black & White** theme (with user-selectable Light/Dark modes) to ensure professional clarity and focus.
-4.  **Font Implementation:** The "SF Compact" font requirement is handled via a system font stack that prioritizes Apple's native San Francisco fonts, falling back to standard clean sans-serifs on non-Apple devices.
-5.  **State Management:** To support real-time updates (like Favoriting, Archiving, and Deletion) across separate components (Sidebar vs. Inbox View), state was lifted to the common `DashboardLayout` parent.
-6.  **"New Campaign" Logic:** In the context of the unified Inbox, the "New Campaign" action is interpreted as "Add New Contact/Conversation" to maintain dashboard interactivity.
-7.  **Auto-Close Behavior:** Standard UX patterns were assumed for header dropdowns, which close automatically when clicking outside the active area.
-
----
-
-## ✨ Key Features
-- **Honeycomb Selection:** Tree-aligned icons with shared-element animations.
-- **Dynamic Folders:** Functional "Favorites" and "Archived" logic with live badges.
-- **Advanced Chat:** 3-pane layout with minimizable panels, emoji picker, and file attachment support.
-- **Real-time Search:** Keyword-based filtering for finding conversations instantly.
+1.  **Mobile Navigation Flow:** For screens under 1024px, it was assumed that a sequential single-panel approach (List -> Chat -> Details) is superior to overlapping panels, ensuring a zero-overflow mobile experience.
+2.  **Dashboard Hierarchy:** The "New Campaign" action is interpreted as "Add New Conversation" to maintain interactivity within the unified Inbox context.
+3.  **Data Simulation:** DummyJSON users are treated as unique conversation threads. Messaging is handled in local state; data resets on page refresh as per assessment scope.
+4.  **Aesthetic Consistency:** The "Intelligent Core" glow is reserved for the landing page, while the dashboard prioritizes professional clarity with a theme-aware monochrome-first palette.
+5.  **Font Stack:** Standardized on a clean, modern sans-serif stack (`SF Compact` priority) to match high-fidelity interface standards.

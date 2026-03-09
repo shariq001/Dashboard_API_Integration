@@ -53,7 +53,6 @@ const DashboardLayout = ({ onBack }: { onBack?: () => void }) => {
 
   const unarchiveConversation = (id: number) => {
     setConversations(prev => prev.map(c => c.id === id ? { ...c, isArchived: false } : c));
-    // If we're in archived folder and unarchive, we might want to clear selection
     if (activeFolder === "archived" && selectedUser?.id === id) setSelectedUser(null);
   };
 
@@ -98,7 +97,6 @@ const DashboardLayout = ({ onBack }: { onBack?: () => void }) => {
           archivedCount={conversations.filter(c => c.isArchived).length}
           onNewCampaign={addNewConversation}
           onUserClick={(user) => {
-            // Find existing convo or add if not present (simplified here as they are mostly from same pool)
             setSelectedUser(user as any);
             setActiveFolder("all");
           }}
@@ -111,11 +109,12 @@ const DashboardLayout = ({ onBack }: { onBack?: () => void }) => {
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] lg:hidden"
             />
             <motion.div 
               initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }}
-              className="fixed inset-y-0 left-0 w-64 z-50 lg:hidden"
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="fixed inset-y-0 left-0 w-72 z-[70] lg:hidden"
             >
               <Sidebar 
                 activeFolder={activeFolder} 
@@ -123,7 +122,10 @@ const DashboardLayout = ({ onBack }: { onBack?: () => void }) => {
                 favoritesCount={conversations.filter(c => c.isFavorite && !c.isArchived).length}
                 archivedCount={conversations.filter(c => c.isArchived).length}
                 onSelect={() => setIsMobileMenuOpen(false)} 
-                onNewCampaign={addNewConversation}
+                onNewCampaign={() => {
+                  addNewConversation();
+                  setIsMobileMenuOpen(false);
+                }}
                 onUserClick={(user) => {
                   setSelectedUser(user as any);
                   setActiveFolder("all");
@@ -135,10 +137,10 @@ const DashboardLayout = ({ onBack }: { onBack?: () => void }) => {
         )}
       </AnimatePresence>
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 h-full">
         <TopBar onToggleMenu={() => setIsMobileMenuOpen(true)} onBack={onBack} />
         
-        <main className="flex-1 relative p-4 md:p-6 overflow-hidden">
+        <main className="flex-1 relative p-3 md:p-6 overflow-hidden">
           {!isLoaded ? (
             <SkeletonLoader />
           ) : (
@@ -167,11 +169,12 @@ const DashboardLayout = ({ onBack }: { onBack?: () => void }) => {
 };
 
 const SkeletonLoader = () => (
-  <div className="space-y-6 animate-pulse p-4">
-    <div className="h-8 w-1/4 bg-foreground/5 rounded" />
-    <div className="flex gap-6 h-[500px]">
-      <div className="w-80 bg-foreground/5 rounded-3xl" />
+  <div className="h-full space-y-6 animate-pulse">
+    <div className="h-8 w-40 bg-foreground/5 rounded-lg" />
+    <div className="flex gap-6 h-[calc(100%-60px)]">
+      <div className="hidden md:block w-72 bg-foreground/5 rounded-3xl" />
       <div className="flex-1 bg-foreground/5 rounded-3xl" />
+      <div className="hidden xl:block w-72 bg-foreground/5 rounded-3xl" />
     </div>
   </div>
 );
